@@ -1,0 +1,876 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.9923 0.0025 165.08);
+  --foreground: oklch(0.2687 0.037 209.78);
+  --card: oklch(0.9923 0.0025 165.08);
+  --card-foreground: oklch(0.2687 0.037 209.78);
+  --popover: oklch(0.9923 0.0025 165.08);
+  --popover-foreground: oklch(0.2687 0.037 209.78);
+  --primary: oklch(0.2687 0.037 209.78);
+  --primary-foreground: oklch(0.9923 0.0025 165.08);
+  --secondary: oklch(0.9496 0.0076 186.89);
+  --secondary-foreground: oklch(0.2687 0.037 209.78);
+  --muted: oklch(0.9496 0.0076 186.89);
+  --muted-foreground: oklch(0.4694 0.0288 193.03);
+  --accent: oklch(0.9496 0.0076 186.89);
+  --accent-foreground: oklch(0.2687 0.037 209.78);
+  --destructive: oklch(0.5319 0.1667 31.68);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.894 0.0132 185.06);
+  --input: oklch(0.894 0.0132 185.06);
+  --ring: oklch(0.4732 0.0721 206.67);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* ---------- Zuco Tecnologia ----------
+   Tokens do brandbook (marca/04-identidade-visual.md). Nenhuma cor ou fonte fora deste bloco. */
+
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("/__l5e/assets-v1/3c6a67f2-de14-4b55-9ce9-d25b4ef770dc/RedHatDisplay-VF.ttf") format("truetype");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("/__l5e/assets-v1/9ce5aea5-473f-4bc0-bfe7-cb98fad55b5a/RedHatText-VF.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@theme {
+  --color-petroleo: oklch(0.2687 0.037 209.78);
+  --color-petroleo-2: oklch(0.3346 0.0454 208.72);
+  --color-manga: oklch(0.8166 0.1666 76.5);
+  --color-manga-escura: oklch(0.7721 0.1638 73.76);
+  --color-nevoa: oklch(0.9496 0.0076 186.89);
+  --color-claro: oklch(0.9923 0.0025 165.08);
+  --color-mar: oklch(0.4732 0.0721 206.67);
+  --color-cinza: oklch(0.4694 0.0288 193.03);
+  --color-feito: oklch(0.5185 0.11 157.66);
+  --color-alerta: oklch(0.5319 0.1667 31.68);
+  --color-linha: oklch(0.894 0.0132 185.06);
+
+  --font-display: "Red Hat Display", Arial, sans-serif;
+  --font-text: "Red Hat Text", Arial, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease-zuco: cubic-bezier(0.2, 0, 0, 1);
+
+  --shadow-print: 0 1px 2px oklch(0.2687 0.037 209.78 / 0.06), 0 24px 48px -16px oklch(0.2687 0.037 209.78 / 0.22);
+  --shadow-phone: 0 2px 4px oklch(0.2687 0.037 209.78 / 0.08), 0 28px 56px -12px oklch(0.2687 0.037 209.78 / 0.32);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--color-petroleo);
+  color: var(--color-petroleo);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-manga);
+  color: var(--color-petroleo);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-mar);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.tema-escuro :focus-visible {
+  outline-color: var(--color-manga);
+}
+
+.tema-manga :focus-visible {
+  outline-color: var(--color-petroleo);
+}
+
+/* ---------- Escala tipográfica ----------
+   Uma escala só para a página. Todo título usa uma destas classes; nenhum tamanho solto no JSX. */
+:root {
+  --t-display: clamp(3.25rem, 11vw, 11rem);
+  --t-secao: clamp(2.75rem, 7vw, 6.5rem);
+  --t-secao-xl: clamp(3rem, 8.4vw, 8rem);
+  --t-frase: clamp(1.875rem, 5vw, 4.5rem);
+  --t-item: clamp(1.75rem, 3.4vw, 2.75rem);
+  --t-item-sm: clamp(1.25rem, 2vw, 1.5rem);
+  --t-corpo: clamp(1rem, 1.25vw, 1.125rem);
+  --t-apoio: clamp(1.125rem, 1.5vw, 1.25rem);
+  --t-rotulo: 0.875rem;
+}
+/* H1 do topo. Só um por página. */
+.t-display {
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+/* H2 de todas as seções; a versão xl fica só no fechamento (contato). */
+.t-secao,
+.t-secao-xl {
+  font-family: var(--font-display);
+  font-size: var(--t-secao);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+.t-secao-xl {
+  font-size: var(--t-secao-xl);
+}
+/* Frases grandes: manifesto, cartão final dos projetos, rodapé. */
+.t-frase {
+  font-family: var(--font-display);
+  font-size: var(--t-frase);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+/* H3 de cartão (28 a 44px) e de passo (20 a 24px). */
+.t-item {
+  font-family: var(--font-display);
+  font-size: var(--t-item);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.t-item-sm {
+  font-family: var(--font-display);
+  font-size: var(--t-item-sm);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.t-corpo {
+  font-size: var(--t-corpo);
+  line-height: 1.625;
+}
+.t-apoio {
+  font-size: var(--t-apoio);
+  line-height: 1.625;
+  max-width: 40ch;
+}
+.t-rotulo {
+  font-family: var(--font-mono);
+  font-size: var(--t-rotulo);
+  line-height: 1.4;
+}
+
+/* ---------- Botões ----------
+   O preenchimento sobe em linha reta e para seco. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.5rem;
+  padding-inline: 1.75rem;
+  border-radius: 10px;
+  overflow: hidden;
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  transition: transform 120ms var(--ease-zuco);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform 360ms var(--ease-zuco);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: none;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.btn svg {
+  transition: transform 360ms var(--ease-zuco);
+}
+.btn:hover svg {
+  transform: translateX(4px);
+}
+.btn-manga {
+  background: var(--color-manga);
+  color: var(--color-petroleo);
+}
+.btn-manga::before {
+  background: var(--color-claro);
+}
+.btn-petroleo {
+  background: var(--color-petroleo);
+  color: var(--color-claro);
+}
+.btn-petroleo::before {
+  background: var(--color-mar);
+}
+.btn-pequeno {
+  height: 2.5rem;
+  padding-inline: 1rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Peças do logo ---------- */
+.peca {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Faixa do topo. O giro do mouse fica no "transform"; o giro contínuo anima "rotate" e os dois somam. */
+.peca-grade {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(var(--giro-extra, 0deg));
+  transition: transform 480ms var(--ease-zuco);
+}
+
+/* Como trabalhamos: a mesma peça em três posições. */
+.volta-giro {
+  transform-origin: 50px 50px;
+  transform: rotate(-90deg);
+}
+[data-passo="1"] .volta-giro,
+[data-passo="2"] .volta-giro {
+  transform: none;
+}
+.volta-braco {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+[data-passo="2"] .volta-braco {
+  transform: scaleX(0);
+}
+.volta-metade {
+  transform: translateX(64px);
+  opacity: 0;
+}
+[data-passo="2"] .volta-metade {
+  transform: none;
+  opacity: 1;
+}
+.passo {
+  opacity: 0.32;
+}
+[data-passo="0"] .passo[data-n="0"],
+[data-passo="1"] .passo[data-n="1"],
+[data-passo="2"] .passo[data-n="2"] {
+  opacity: 1;
+}
+.passo-texto {
+  margin-top: 0.375rem;
+}
+/* No celular a tela presa não comporta os três textos: só o passo ativo abre o seu.
+   O texto fechado continua na página para leitor de tela. */
+@media (max-width: 767px) {
+  [data-passo] .passo-texto {
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+  }
+  [data-passo="0"] .passo[data-n="0"] .passo-texto,
+  [data-passo="1"] .passo[data-n="1"] .passo-texto,
+  [data-passo="2"] .passo[data-n="2"] .passo-texto {
+    max-height: none;
+    margin-top: 0.375rem;
+  }
+}
+.passo-marca {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+[data-passo="0"] .passo[data-n="0"] .passo-marca,
+[data-passo="1"] .passo[data-n="1"] .passo-marca,
+[data-passo="2"] .passo[data-n="2"] .passo-marca {
+  transform: none;
+}
+
+/* ---------- Projetos: trilho horizontal ---------- */
+.projetos-janela {
+  overflow-x: auto;
+}
+.projetos[data-pin] .projetos-janela {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.projetos[data-pin] .trilho {
+  transform: translate3d(calc(var(--p, 0) * var(--dist, 0px) * -1), 0, 0);
+  will-change: transform;
+}
+/* Respiro do trilho: o padrão das seções, menos quando ele prende na tela. */
+@media (min-width: 768px) {
+  .projetos .trilho {
+    padding-block: 9rem;
+  }
+}
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .projetos .trilho {
+    padding-block: 0;
+  }
+}
+.projetos-barra {
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+.tela-longa {
+  object-position: 50% calc(var(--p, 0) * 100%);
+}
+
+/* ---------- Manifesto: as letras acendem com a rolagem ---------- */
+.palavra {
+  display: inline-block;
+  white-space: nowrap;
+}
+.letra {
+  opacity: 1;
+}
+
+/* ---------- Situações ---------- */
+.situacao {
+  position: relative;
+  isolation: isolate;
+}
+.situacao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-manga);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 360ms var(--ease-zuco);
+}
+@media (hover: hover) {
+  .situacao:hover::before {
+    transform: none;
+  }
+}
+/* O deslize de lado só existe na grade de três colunas; no celular tudo fica alinhado à esquerda. */
+@media (hover: hover) and (min-width: 768px) {
+  .situacao-solucao {
+    opacity: 0.5;
+    transform: translateX(-12px);
+    transition:
+      opacity 240ms var(--ease-zuco),
+      transform 360ms var(--ease-zuco);
+  }
+  .situacao:hover .situacao-solucao {
+    opacity: 1;
+    transform: none;
+  }
+  .situacao-texto {
+    transition: transform 360ms var(--ease-zuco);
+  }
+  .situacao:hover .situacao-texto {
+    transform: translateX(16px);
+  }
+}
+
+/* ---------- Menu ---------- */
+.menu {
+  transition: transform 480ms var(--ease-zuco);
+}
+.menu[data-oculto] {
+  transform: translateY(-160%);
+}
+
+/* ---------- Cursor ---------- */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  display: none;
+}
+.cursor[data-on] {
+  display: block;
+}
+.cursor span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--color-claro);
+  transition: transform 360ms var(--ease-zuco);
+}
+.cursor[data-ativo] span {
+  transform: rotate(90deg) scale(4.5);
+}
+
+/* ---------- Movimento ----------
+   Regra da marca: um quarto de volta ou uma linha reta, entra rápido e para seco.
+   Nada quica nem pulsa. O único giro contínuo é o da faixa do topo, sempre em quartos de volta.
+   Quem pede menos movimento vê a tela pronta. */
+
+/* Quatro quartos de volta por ciclo: 600ms girando, o resto parada. U → C → U invertido → C espelhado. */
+@keyframes giro-forte {
+  0% { rotate: 0deg; }
+  4.1667%, 25% { rotate: 90deg; }
+  29.1667%, 50% { rotate: 180deg; }
+  54.1667%, 75% { rotate: 270deg; }
+  79.1667%, 100% { rotate: 360deg; }
+}
+@keyframes giro-fraca {
+  0% { rotate: 0deg; }
+  2.0833%, 25% { rotate: 90deg; }
+  27.0833%, 50% { rotate: 180deg; }
+  52.0833%, 75% { rotate: 270deg; }
+  77.0833%, 100% { rotate: 360deg; }
+}
+
+@keyframes cortina {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes crescer-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes subir-linha {
+  from {
+    transform: translateY(115%);
+  }
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes descer {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes virar-c {
+  from {
+    transform: rotate(-90deg);
+  }
+}
+@keyframes fechar-esq {
+  from {
+    transform: translateX(-16px);
+  }
+}
+@keyframes fechar-dir {
+  from {
+    transform: translateX(16px);
+  }
+}
+@keyframes peca-entra {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+}
+
+.cortina {
+  display: none;
+}
+
+.linha {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.linha > span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Abertura: o logo se monta e a cortina sobe em linha reta. Só CSS, não depende de JavaScript. */
+  .cortina {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--color-petroleo);
+    clip-path: inset(0);
+    pointer-events: none;
+    animation: cortina 760ms var(--ease-zuco) 1250ms both;
+  }
+  .cortina-linha {
+    transform-origin: left;
+    animation: crescer-x 1100ms var(--ease-zuco) 100ms both;
+  }
+
+  .logo-anima .peca-c,
+  .logo-ao-ver.visto .peca-c {
+    animation: virar-c 480ms var(--ease-zuco) 240ms both;
+  }
+  .logo-anima .peca-o-esq,
+  .logo-ao-ver.visto .peca-o-esq {
+    animation: fechar-esq 360ms var(--ease-zuco) 520ms both;
+  }
+  .logo-anima .peca-o-dir,
+  .logo-ao-ver.visto .peca-o-dir {
+    animation: fechar-dir 360ms var(--ease-zuco) 520ms both;
+  }
+
+  .linha > span {
+    animation: subir-linha 900ms var(--ease-zuco) backwards;
+    animation-delay: calc(1450ms + var(--i, 0) * 110ms);
+  }
+  .entra {
+    animation: subir 700ms var(--ease-zuco) backwards;
+    animation-delay: calc(1750ms + var(--i, 0) * 90ms);
+  }
+  .peca-entra {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: peca-entra 600ms var(--ease-zuco) backwards;
+    animation-delay: calc(1500ms + var(--d, 0) * 34ms);
+  }
+
+  /* Revelar ao rolar. O estado escondido só vale depois que o JavaScript liga a classe .motion. */
+  .motion [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 700ms var(--ease-zuco),
+      transform 800ms var(--ease-zuco),
+      clip-path 900ms var(--ease-zuco);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  /* O recorte fica no filho: um elemento totalmente recortado nunca seria visto pelo observador. */
+  .motion [data-reveal="abre"] {
+    opacity: 1;
+    transform: none;
+  }
+  .motion [data-reveal="abre"] > * {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 900ms var(--ease-zuco);
+  }
+  .motion [data-reveal="abre"].visto > * {
+    clip-path: inset(-12% -12% -12% -12%);
+  }
+  .motion [data-reveal="esq"] {
+    transform: translateX(-18%);
+  }
+  .motion [data-reveal="dir"] {
+    transform: translateX(18%);
+  }
+  .motion [data-reveal].visto {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Manifesto: --p vem da seção (0 a 1 no trecho preso). A primeira letra começa aos 5% e a última
+     termina aos 90%; cada letra acende ao longo de 6 posições, então vizinhas nunca saltam. */
+  .motion .letra {
+    opacity: calc(
+      0.14 + 0.86 *
+        clamp(0, ((var(--p, 0) - 0.05) / 0.85 * (var(--n) + 6) - var(--i)) / 6, 1)
+    );
+  }
+  .motion .na-tela .manifesto-texto {
+    will-change: opacity;
+  }
+
+  /* Faixa do topo: giro contínuo em onda (atraso por coluna e linha), fortes mais rápidas que fracas.
+     Só roda com o topo na tela. */
+  .motion .peca-gira {
+    animation: giro-forte 14.4s var(--ease-zuco) infinite;
+    animation-delay: calc(2400ms + (var(--x) + var(--y) * 2) * 140ms);
+    animation-play-state: paused;
+    will-change: transform;
+  }
+  .motion .peca-gira.peca-fraca {
+    animation-name: giro-fraca;
+    animation-duration: 28.8s;
+  }
+  .motion .na-tela .peca-gira {
+    animation-play-state: running;
+  }
+  /* Ao rolar para fora do topo, duas ondas extras de quarto de volta atravessam a faixa
+     e as linhas deslizam 4% em sentidos opostos. */
+  .motion .peca-grade {
+    --frente: calc(var(--p, 0) * 60 - var(--x) - var(--y) * 2);
+    transform: rotate(
+      calc(
+        var(--giro-extra, 0deg) +
+          (clamp(0, var(--frente) * 100, 1) + clamp(0, (var(--frente) - 24) * 100, 1)) * 90deg
+      )
+    );
+    transition-duration: 600ms;
+  }
+  .motion .grade-linha {
+    transform: translateX(calc(var(--p, 0) * var(--dir, 1) * 72px));
+  }
+
+  .faixa-a {
+    transform: translate3d(calc((var(--p, 0.5) - 0.5) * -36%), 0, 0);
+  }
+  .faixa-b {
+    transform: translate3d(calc((var(--p, 0.5) - 0.5) * 36% - 12%), 0, 0);
+  }
+
+  .volta-giro {
+    transition: transform 480ms var(--ease-zuco);
+  }
+  .volta-braco {
+    transition: transform 360ms var(--ease-zuco);
+  }
+  .volta-metade {
+    transition:
+      transform 360ms var(--ease-zuco) 120ms,
+      opacity 1ms linear 120ms;
+  }
+  .passo {
+    transition: opacity 360ms var(--ease-zuco);
+  }
+  .passo-marca {
+    transition: transform 480ms var(--ease-zuco);
+  }
+}
+
+/* ---------- Camada tecnológica ---------- */
+
+/* Malha de projeto: o mesmo passo do logo (peça de 100, espaço de 14), pela metade. */
+.malha {
+  background-image:
+    linear-gradient(to right, oklch(0.9923 0.0025 165.08 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.9923 0.0025 165.08 / 0.045) 1px, transparent 1px);
+  background-size: 57px 57px;
+}
+
+/* Brilho que segue o mouse nas áreas escuras. */
+.brilho {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), oklch(0.4732 0.0721 206.67 / 0.32), transparent 70%);
+  transition: opacity 480ms var(--ease-zuco);
+}
+.brilho[data-on] {
+  opacity: 1;
+}
+
+/* Cantos de mira em volta de um bloco. */
+.mira {
+  position: relative;
+}
+.mira::before,
+.mira::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-manga);
+  pointer-events: none;
+}
+.mira::before {
+  left: -10px;
+  top: -10px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.mira::after {
+  right: -10px;
+  bottom: -10px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* Telas dos projetos inclinam em 3D sob o mouse. */
+.inclina {
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+}
+.inclina-frente {
+  transform: translateZ(60px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inclina {
+    transition: transform 240ms var(--ease-zuco);
+  }
+  .menu-painel {
+    animation: descer 360ms var(--ease-zuco) backwards;
+  }
+  .console-linha {
+    animation: subir 320ms var(--ease-zuco) backwards;
+    animation-delay: calc(2300ms + var(--i, 0) * 240ms);
+  }
+}

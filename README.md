@@ -1,16 +1,29 @@
-# Zuco Tecnologia: site
+# Welcome to your Lovable project
 
-Página inicial da Zuco Tecnologia, de Ilhéus (BA). Next.js 16, Tailwind 4 e ícones Phosphor. As animações são em CSS puro.
+This project was built with [Lovable](https://lovable.dev).
 
-## Rodar
+## Build with Lovable
 
-```bash
-npm install
+Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
+- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
 npm run dev
 ```
 
-## Publicar na Vercel
+## Built with
 
-Importe o repositório. Não precisa de configuração extra.
-
-O formulário abre o WhatsApp com a mensagem pronta. O número fica em `src/config.ts` e pode ser trocado pela variável `NEXT_PUBLIC_WHATSAPP_ZUCO`.
+- TanStack Start
+- TypeScript
+- React
+- Tailwind CSS

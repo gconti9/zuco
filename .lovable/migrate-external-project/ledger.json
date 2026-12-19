@@ -1,0 +1,86 @@
+[
+  {
+    "capability": "code: single-page marketing site (Next.js 16 App Router)",
+    "source": "site/src/app/page.tsx, layout.tsx, components",
+    "outcome": "rebuilt from scratch as a new design at the user's request, on TanStack Start",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "brand theme, fonts, scroll animations",
+    "source": "site/src/app/globals.css, fonts/",
+    "outcome": "rebuilt: brand tokens kept, new motion system",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "images (screenshots, partner photos, pattern, favicon)",
+    "source": "site/public",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "contact form opening WhatsApp with prefilled message",
+    "source": "site/src/components/FormContato.tsx, config.ts",
+    "outcome": "preserve (client-side wa.me link)",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "page metadata (title, description, Open Graph, theme color)",
+    "source": "site/src/app/layout.tsx",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "schema / records",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "auth identities / authorization",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "uploaded file bytes / storage",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "external providers, endpoints, webhooks, schedules",
+    "source": "none detected (only wa.me and mailto links)",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "secrets",
+    "source": "NEXT_PUBLIC_WHATSAPP_ZUCO (optional public override, default number in code)",
+    "outcome": "keep number as a constant in code",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "cutover",
+    "source": "zucotecnologia.com.br (Vercel, per code comments)",
+    "outcome": "user decision",
+    "status": "pending",
+    "next_action": "publish and connect the domain when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "-",
+    "outcome": "build OK; browser check at 1440, 1012 and 390 px wide; WhatsApp link checked",
+    "status": "verified",
+    "next_action": "none"
+  }
+]
